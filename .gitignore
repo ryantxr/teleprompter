@@ -1,0 +1,4 @@
+node_modules
+dist
+my-scripts.json
+.DS_Store

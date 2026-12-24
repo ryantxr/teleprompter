@@ -1,0 +1,301 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f4ef;
+  --surface: #fffdf8;
+  --text: #1c1a16;
+  --muted: #5d584e;
+  --line: #d4cfc3;
+  --marker: #c4511a;
+  --primary: #1c1a16;
+  --primary-text: #fffdf8;
+  --error: #9b1c1c;
+  --note: #245c38;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161512;
+    --surface: #1f1d19;
+    --text: #f3efe6;
+    --muted: #b7b1a4;
+    --line: #3b3832;
+    --marker: #e08a4f;
+    --primary: #f3efe6;
+    --primary-text: #161512;
+    --error: #f0a0a0;
+    --note: #9dcea8;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+}
+
+.page {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+.summary,
+.hint,
+.files p,
+.edit p,
+.pace,
+.note,
+.error {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.summary {
+  margin: 0 0 24px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+
+.field,
+.sizes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: min(100%, 220px);
+}
+
+.field span,
+.sizes legend {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.sizes {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.sizes legend {
+  width: 100%;
+  padding: 0;
+}
+
+.sizes label,
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+select,
+button,
+textarea {
+  font: inherit;
+}
+
+select,
+textarea {
+  width: 100%;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+button {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--primary);
+  color: var(--primary-text);
+  border-color: var(--primary);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pace {
+  margin: 0;
+  align-self: center;
+}
+
+.screen {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  user-select: none;
+  outline: none;
+}
+
+.screen:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--marker) 45%, transparent);
+}
+
+.screen:fullscreen {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+}
+
+.marker {
+  position: absolute;
+  left: 0;
+  width: 14px;
+  background: var(--marker);
+  z-index: 1;
+}
+
+.mirror {
+  position: absolute;
+  inset: 0;
+}
+
+.copy {
+  position: absolute;
+  top: 72px;
+  left: 32px;
+  right: 32px;
+  margin: 0 auto;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+  will-change: transform;
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(72px, 22vw, 140px);
+  font-weight: 600;
+}
+
+.hint {
+  margin: 12px 0 16px;
+}
+
+.toggle {
+  margin-bottom: 28px;
+}
+
+.files,
+.edit {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.files p,
+.edit p {
+  margin: 0 0 12px;
+}
+
+.error {
+  color: var(--error);
+  margin: 12px 0 0;
+}
+
+.note {
+  color: var(--note);
+  margin: 12px 0 0;
+}
+
+.edit summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(960px, calc(100% - 20px));
+    padding-top: 16px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .copy {
+    left: 20px;
+    right: 20px;
+  }
+
+  .summary {
+    margin-bottom: 16px;
+  }
+
+  .field,
+  .sizes {
+    width: 100%;
+  }
+
+  button {
+    flex: 1 1 calc(50% - 12px);
+  }
+
+  .pace {
+    width: 100%;
+  }
+
+  .screen {
+    height: min(420px, 58vh);
+  }
+}
